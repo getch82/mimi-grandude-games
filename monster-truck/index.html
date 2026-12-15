@@ -161,7 +161,17 @@ function sfxJump(){tone(250,.22,'sine',.28,640)}
 function sfxLand(){noise(.12,.12,300,120)}
 function sfxCollect(){tone(660,.12,'triangle',.26);tone(880,.12,'triangle',.26,0,.07);tone(1175,.22,'triangle',.26,0,.14)}
 function sfxCheer(){noise(1.0,.2,900,1700)}
-function sfxHonk(){for(var i=0;i<2;i++){tone(349,.15,'square',.1,0,i*.2);tone(440,.15,'square',.1,0,i*.2)}}
+function hornBlast(t0,dur,v){var a=AC;if(!a)return;
+  var out=a.createGain();out.gain.setValueAtTime(.0001,t0);out.gain.exponentialRampToValueAtTime(v,t0+.025);out.gain.setValueAtTime(v,t0+dur-.06);out.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  var lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(1500,t0);lp.frequency.linearRampToValueAtTime(2600,t0+.08);lp.Q.value=2.5;
+  var bump=a.createBiquadFilter();bump.type='peaking';bump.frequency.value=700;bump.gain.value=7;bump.Q.value=1.2;
+  var trem=a.createGain();trem.gain.value=1;var lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=19;lg.gain.value=.07;lfo.connect(lg);lg.connect(trem.gain);
+  [[196,0],[247,5],[311,-4],[392,3]].forEach(function(n){var o=a.createOscillator();o.type='sawtooth';o.detune.value=n[1];
+    o.frequency.setValueAtTime(n[0]*1.06,t0);o.frequency.exponentialRampToValueAtTime(n[0],t0+.06);
+    var g=a.createGain();g.gain.value=n[0]<250?.34:.24;o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+dur+.05)});
+  var sub=a.createOscillator();sub.type='square';sub.frequency.value=98;var sg=a.createGain();sg.gain.value=.16;sub.connect(sg);sg.connect(lp);sub.start(t0);sub.stop(t0+dur+.05);
+  lp.connect(bump);bump.connect(trem);trem.connect(out);out.connect(a.destination);lfo.start(t0);lfo.stop(t0+dur+.05)}
+function sfxHonk(){if(muted||!ac())return;var t=AC.currentTime+.01;hornBlast(t,.2,.4);hornBlast(t+.26,.62,.45)}
 function sfxBonk(){tone(190,.28,'triangle',.34,55)}
 function sfxWhoosh(){noise(1.1,.2,250,2600)}
 function sfxWow(){tone(400,.3,'sawtooth',.1,1200);tone(600,.3,'triangle',.2,1500,.05)}
