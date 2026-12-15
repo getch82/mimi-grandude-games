@@ -1,6 +1,6 @@
 // Caches the game so it opens fast and works offline.
 // Bump VERSION when you replace the game file so players get the new one.
-var VERSION = 'trucks-v5';
+var VERSION = 'trucks-v6';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'

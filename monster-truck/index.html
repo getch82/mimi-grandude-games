@@ -240,7 +240,7 @@ function buildMenu(){
     var im=document.createElement('img');im.src=t.src;im.alt=t.n;
     var nm=document.createElement('b');nm.textContent=t.num+' '+t.n;
     b.appendChild(im);b.appendChild(nm);
-    b.onclick=function(){S.truck=i;lsSet('mtjc_truck',i);ac();say(t.n+'!',.95,1.5);sfxHonk();refreshMenu()};
+    b.onclick=function(){S.truck=i;lsSet('mtjc_truck',i);ac();say(t.n+'!',.95,1.5);refreshMenu()};
     g.appendChild(b);
   });
   Array.prototype.forEach.call(document.querySelectorAll('.lv'),function(b){
